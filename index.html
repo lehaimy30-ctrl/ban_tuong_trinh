@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản tường trình – Ngữ văn 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..700,100;1,9..144,500..700,100&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--nen:#f8efdc;--do:#c8402f;--hong:#ffb5c0;--vang:#ffd77a;--xanh:#abcbd8;--trang:#fdf9ef;--chu:#57201a;--gx:#2f7d4f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--nen);color:var(--chu);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:16px}
+h1,h2,h3,.logo{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;color:var(--do);margin:0;line-height:1.12;text-wrap:balance}
+h1{font-style:italic;font-weight:600;font-size:clamp(34px,6vw,68px);line-height:1.06}h2{font-style:italic;font-weight:600;font-size:clamp(30px,4.4vw,48px)}h3{font-size:20px;font-weight:600}
+p{margin:0}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #3f64b5;outline-offset:2px}
+.khung{max-width:1240px;margin:auto;border:1.5px solid var(--do);border-radius:28px;padding:18px clamp(14px,2.4vw,28px) clamp(14px,2.4vw,28px)}
+.nut{border:1.5px solid var(--do);background:none;color:var(--do);border-radius:99px;padding:9px 20px;min-height:44px;font-weight:500}
+.nut:hover{background:#fbe3d6}.nut.chinh,.nut[aria-pressed=true]{background:var(--do);color:#fff8ea}.nut.chinh:hover{background:#ab3224}.nut:disabled{opacity:.45;cursor:default}
+.hang{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.dau{width:44px;height:44px;border-radius:50%;background:var(--hong);border:0;font-size:24px;font-style:italic;font-weight:700;display:grid;place-items:center}
+nav{justify-self:center;display:flex;background:var(--hong);border-radius:99px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;border:0;background:none;color:#a02c1e;border-radius:99px;padding:0 18px;min-height:44px;white-space:nowrap;font-weight:500}nav button[aria-current=page]{background:var(--do);color:#fff8ea}
+.toi{border:0;background:var(--hong);color:#a02c1e;border-radius:99px;min-height:44px;padding:0 18px;font-weight:500;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mo{text-align:center;padding:clamp(36px,6vw,72px) 0 clamp(28px,4vw,48px)}.mo p{max-width:56ch;margin:16px auto 0}
+.ten{display:flex;gap:6px;background:var(--trang);border-radius:99px;padding:6px;max-width:620px;margin:26px auto 0}
+.ten input{border:0;background:none;min-height:44px;padding:0 18px;flex:1}.ten input+input{flex:0 0 110px;border-left:1.5px solid #ecdcc0;padding-left:14px}
+.bo{justify-content:space-between;margin-bottom:18px}.bo label{display:flex;background:var(--trang);border-radius:99px;flex:0 1 280px}.bo label input{border:0;background:none;padding:0 18px;min-height:44px;width:100%;border-radius:99px}
+.luoi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.the{align-self:start;border:0;background:none;padding:0;text-align:left;display:block;width:100%}
+.anh{position:relative;border-radius:22px;aspect-ratio:1.12;display:grid;place-items:center;overflow:hidden}.anh svg{width:74%;transition:transform .25s}.the:hover svg{transform:translateY(-5px) scale(1.04)}
+.do{background:var(--do)}.trang{background:var(--trang)}.vang{background:var(--vang)}.hong{background:var(--hong)}.xanh{background:var(--xanh)}
+.xong{background:var(--vang);color:#7c2417}
+.xong{position:absolute;right:12px;top:12px;border-radius:99px;font-size:13px;padding:3px 12px;font-weight:600}
+.duoi{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px 11px 16px;background:var(--trang);border-radius:18px;margin-top:4px}
+.duoi h3{font-size:19px}.duoi small{font-size:14px;display:block}.tron{flex:none;width:36px;height:36px;border-radius:50%;background:var(--do);display:grid;place-items:center}.tron svg{width:18px}
+.dauviec{padding:clamp(28px,4vw,48px) 0 22px}.dauviec p{margin-top:10px;max-width:68ch}
+.hai{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+.ben{position:sticky;top:16px;display:grid;gap:14px}.o{border-radius:22px;padding:20px}.o h3{margin-bottom:8px}.o.do{color:#fff8ea}.o.do h3{color:var(--vang)}
+.o .minh{width:120px;display:block;margin:-6px auto 6px}
+.o select{width:100%;min-height:46px;border-radius:14px;border:1.5px solid var(--do);background:var(--trang);padding:0 12px}
+.o.do .nut{border-color:#fff8ea;color:#fff8ea}.o.do .nut:hover{background:#ab3224}.o.do .nut.chinh{background:var(--vang);color:#7c2417;border-color:var(--vang)}.o.do .nut.chinh:hover{background:#ffe5a8}
+.diem{font:italic 600 44px/1 Fraunces,Georgia,serif}
+#ds{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#ds li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--trang);border:2px solid transparent;border-radius:18px;padding:10px 12px 10px 6px;position:relative}
+#ds li.keo{z-index:5;box-shadow:0 14px 30px #57201a40;background:#fff;border-color:var(--do)}
+#ds li.dung{border-color:var(--gx)}#ds li.sai{border-color:var(--do);background:#ffe4e0}
+.cam{border:0;background:none;height:100%;min-height:48px;cursor:grab;touch-action:none;display:grid;place-items:center}.cam svg{width:16px}
+.chuoi{white-space:pre-line;font-family:"Times New Roman",Tinos,serif;font-size:18px;line-height:1.4;user-select:none}
+.len{display:grid;gap:4px}.len button{width:44px;height:36px;border:0;border-radius:12px;background:#f6e3cf;color:var(--do);display:grid;place-items:center}.len button:disabled{opacity:.35}.len svg{width:16px}
+.kq{font-size:14px;font-weight:600;display:block;margin-top:3px;font-family:"Be Vietnam Pro",sans-serif}.dung .kq{color:var(--gx)}.sai .kq{color:#a82a1b}
+.giay{background:#fff;color:#221512;border-radius:10px;box-shadow:0 10px 34px #57201a22;padding:clamp(20px,5vw,60px) clamp(16px,5.5vw,64px);font:18px/1.6 "Times New Roman",Tinos,serif}
+.giay>div{margin:0 0 12px}.p0,.p2{text-align:center;font-weight:700}.p0 u{text-underline-offset:5px}.p1{text-align:right;font-style:italic}.p2 b{font-size:22px;display:block;margin-top:14px}.p3{text-align:center}.p4,.p5,.p6,.p7{text-align:justify;text-indent:2.2em}.giay .p4 textarea,.giay .p5 textarea,.giay .p6 textarea,.giay .p7 textarea,.lui{text-indent:2.2em}.giay textarea.rong{text-indent:0!important}
+.p8{width:min(100%,280px);margin-left:auto!important;text-align:center}.p8 i{display:block;margin-bottom:34px}
+.chu{display:inline-block;text-indent:0;font:600 13px/1.4 "Be Vietnam Pro",sans-serif;color:#a02c1e;background:var(--hong);border-radius:99px;padding:2px 11px;margin:0 0 3px;font-style:normal;text-align:left}
+.co .chu{display:table}
+.giay .dien{font:inherit;font-weight:600;font-style:normal;color:#1f4aa0;border:0;border-bottom:2px dotted #8a6a5f;background:#fff7e2;border-radius:6px 6px 0 0;padding:1px 8px;max-width:100%;text-align:center;text-indent:0;min-height:34px}
+.giay .dien::placeholder{color:#8b6a5e;font-weight:400;font-style:italic}.giay .dien.dung{background:#dff2e4;border-color:var(--gx);color:#1d5c38}.giay .dien.sai{background:#ffe0dc;border-color:var(--do);color:#a82a1b}
+.giay textarea.dien{display:inline-block;width:auto;vertical-align:middle;line-height:1.5;min-height:34px}.giay textarea.rong{display:block;width:100%;text-align:left;padding:5px 10px;margin:4px 0}
+.dap{font-weight:700;color:#1d5c38;text-indent:0}
+.giay textarea{display:block;width:100%;font:inherit;text-align:inherit;font-weight:inherit;font-style:inherit;text-indent:0;color:#221512;border:1.5px dashed #dcc4ac;border-radius:10px;background:#fffdf7;padding:9px 12px;resize:none;overflow:hidden;min-height:48px}
+.giay textarea:focus{border-style:solid;border-color:var(--do);outline:0}.giay textarea::placeholder{color:#8b6f63;font-weight:400;font-style:italic}
+@media(min-width:981px){#v-viet .ben{max-height:calc(100vh - 32px);overflow-y:auto;border-radius:22px}}#trangtrang{min-height:640px;border:0;padding:0;background:none}
+.cau{background:var(--vang);border-radius:22px;padding:clamp(18px,3vw,32px);margin-bottom:18px;display:grid;gap:8px}.cau p{font:600 clamp(20px,2.5vw,27px)/1.35 Fraunces,Georgia,serif;color:#7c2417;text-wrap:pretty}
+.tien{display:flex;gap:6px}.tien i{height:8px;flex:1;border-radius:9px;background:#f2dfbd}.tien i.d{background:var(--gx)}.tien i.s{background:var(--do)}.tien i.n{background:var(--hong)}
+.lua{background:#fff;border:3px solid transparent;border-radius:16px;padding:24px 20px;text-align:center;font:17px/1.45 "Times New Roman",Tinos,serif;color:#221512;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 20px #57201a1a;min-height:250px}
+.lua:not(:disabled):hover{border-color:var(--hong)}.lua b{font-size:20px}.lua span:last-of-type{text-align:left;margin-top:8px}.lua.dung{border-color:var(--gx)}.lua.sai{border-color:var(--do)}.lua:disabled{cursor:default}.lua em{margin-top:auto;font:600 14px "Be Vietnam Pro",sans-serif}.lua.dung em{color:var(--gx)}.lua.sai em{color:#a82a1b}
+.soat{list-style:none;margin:8px 0 14px;padding:0;font-size:15px}.soat li{padding:1px 0 1px 26px;position:relative}.soat li::before{content:"";position:absolute;left:3px;top:7px;width:12px;height:12px;border-radius:50%;border:2px solid currentColor}.soat li.d::before{background:var(--vang);border-color:var(--vang)}
+.dong{display:grid;grid-template-columns:minmax(0,1.6fr) 100px minmax(0,1fr);gap:14px;align-items:center;background:var(--trang);border-radius:18px;padding:14px 18px;margin-bottom:8px}.dong b{display:block}.dong .diem{font-size:28px;color:var(--do)}.dong small{font-size:14px}
+dialog{border:0;border-radius:26px;background:var(--nen);color:var(--chu);padding:clamp(14px,3vw,28px);width:min(880px,calc(100vw - 20px));max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:#57201ab0}
+#hoi{width:min(460px,calc(100vw - 20px))}#hoi input{display:block;width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--do);background:var(--trang);padding:0 14px;margin:4px 0 14px}
+.dauhop{display:flex;justify-content:space-between;gap:12px;align-items:start;margin-bottom:12px}.dauhop h2{font-size:clamp(26px,4vw,36px)}
+.dinh{--l:clamp(14px,3vw,28px);position:sticky;bottom:calc(-1*var(--l));background:var(--nen);padding:14px var(--l);margin:14px calc(-1*var(--l)) calc(-1*var(--l))}
+footer{background:var(--do);color:#fff8ea;border-radius:22px;padding:clamp(22px,3.4vw,40px);margin-top:clamp(40px,6vw,80px);display:grid;grid-template-columns:1.5fr 1fr 1.7fr;gap:28px}
+footer .logo{color:#fff8ea;font-style:italic;font-weight:600;font-size:clamp(38px,4.6vw,58px)}footer h3{color:var(--vang);margin-bottom:8px;font-size:18px}footer button{display:block;border:0;background:none;color:inherit;padding:5px 0;min-height:34px}footer button:hover{text-decoration:underline}footer ol{margin:0;padding-left:20px;columns:2;column-gap:28px;font-size:15px}footer li{break-inside:avoid;padding:2px 0}
+footer .cuoi{grid-column:1/-1;border-top:1px solid #ffffff55;padding-top:16px;font-size:14px}
+#bao{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#57201a;color:#fff8ea;border-radius:18px;padding:12px 22px;z-index:50;width:max-content;max-width:calc(100vw - 28px);border:0;margin:0;inset-inline-end:auto;top:auto}
+@media(max-width:980px){header{grid-template-columns:auto 1fr}nav{grid-column:1/-1;grid-row:2;justify-self:stretch}.toi{justify-self:end}.hai{grid-template-columns:minmax(0,1fr)}.ben{position:static}.ben{display:contents}.ben>:first-child{order:-1}.luoi{grid-template-columns:repeat(2,minmax(0,1fr))}footer{grid-template-columns:1fr 1fr}footer>:nth-child(3){grid-column:1/-1}}
+@media(max-width:620px){body{padding:7px}.khung{border-radius:20px}.anh{border-radius:18px}.anh svg{width:68%}#luachon{grid-template-columns:minmax(0,1fr)}.lua{min-height:0}.xong{font-size:12px;left:8px;top:8px;padding:2px 9px}.xong{left:auto;right:8px;top:auto;bottom:8px}.luoi{gap:12px 8px}.duoi{padding:10px}.duoi h3{font-size:16px}.duoi small,.duoi .tron{display:none}.ten{border-radius:24px;flex-wrap:wrap}.ten input{flex:1 1 100%!important}.ten input+input{border-left:0;border-top:1.5px solid #ecdcc0;padding-left:18px}.dong{grid-template-columns:1fr auto}.dong>:last-child{grid-column:1/-1}.giay{font-size:17px}.p0{font-size:14px}.p4,.p5,.p6,.p7{text-align:left}#ds li{grid-template-columns:32px minmax(0,1fr) auto;gap:6px}.chuoi{font-size:16.5px}footer{grid-template-columns:1fr}footer ol{columns:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="mausac"></defs></svg>
+<div class="khung">
+<header><button class="dau logo" data-di="mau" aria-label="Về trang văn bản mẫu">t</button>
+<nav aria-label="Các phần"><button data-di="mau">Văn bản mẫu</button><button data-di="xep">Sắp xếp</button><button data-di="chon">Chọn văn bản</button><button data-di="dien">Điền mẫu</button><button data-di="viet">Viết bài</button><button data-di="kq">Kết quả</button></nav>
+<button class="toi" id="toi">Nhập tên, lớp</button></header>
+
+<main>
+<section id="v-mau"><div class="mo"><h1>Bộ sưu tập 12 bản&nbsp;tường&nbsp;trình</h1><p>Chọn một sự việc để đọc bài mẫu, rồi sắp xếp lại các phần hoặc điền vào chỗ trống. Em ghi tên và lớp trước khi làm bài nhé.</p>
+<div class="ten"><input id="hoten" placeholder="Họ và tên của em" aria-label="Họ và tên" autocomplete="off" maxlength="60"><input id="lop" placeholder="Lớp" aria-label="Lớp" autocomplete="off" maxlength="20"></div></div>
+<div class="hang bo"><div class="hang" id="loc"></div><label><input id="tim" type="search" placeholder="Tìm sự việc…" aria-label="Tìm sự việc"></label></div>
+<div class="luoi" id="luoi"></div></section>
+
+<section id="v-xep" hidden><div class="dauviec"><h2>Sắp xếp đúng thể thức</h2><p>Chín phần của bản tường trình đang bị đảo lộn. Kéo bằng tay cầm bên trái hoặc bấm mũi tên để đưa từng phần về đúng chỗ.</p></div>
+<div class="hai"><div><ol id="ds"></ol><div class="giay" id="xepxong" hidden></div></div>
+<div class="ben"><div class="o hong"><div class="minh" id="xephinh"></div><h3><label for="xepchon">Văn bản</label></h3><select id="xepchon"></select></div>
+<div class="o do" aria-live="polite" id="xepo"></div></div></div></section>
+
+<section id="v-chon" hidden><div class="dauviec"><h2>Chọn văn bản cho tình huống</h2><p>Đọc tình huống, rồi chọn văn bản phù hợp nhất trong ba văn bản.</p></div><div id="chonbai"></div></section>
+
+<section id="v-dien" hidden><div class="dauviec"><h2>Điền vào mẫu</h2><p>Đọc tình huống, rồi gõ thông tin còn thiếu vào chỗ trống. Chữ nghiêng mờ trong ô là gợi ý. Em nộp bài, thầy cô chấm xong thì điểm hiện ngay tại đây.</p></div>
+<div class="hai"><div class="giay" id="dienbai"></div>
+<div class="ben"><div class="o vang"><h3><label for="dienchon">Tình huống</label></h3><select id="dienchon"></select><p id="dientt" style="margin-top:12px"></p></div><div class="o do" aria-live="polite" id="dieno"></div></div></div></section>
+
+<section id="v-viet" hidden><div class="dauviec"><h2>Viết bản tường trình</h2><p>Chọn đề, rồi tự đánh máy cả bài. Bài đang viết được lưu trên máy này.</p></div>
+<div class="hai"><div class="giay" id="vietbai"></div>
+<div class="ben"><div class="o xanh"><h3><label for="vietchon">Đề bài</label></h3><select id="vietchon"></select><p id="vietde" style="margin:12px 0"></p><div class="hang"><button class="nut" id="kieu0">Viết theo khung</button><button class="nut" id="kieu1">Trang giấy trắng</button></div></div><div class="o do" id="vieto"></div></div></div></section>
+
+<section id="v-kq" hidden><div class="dauviec"><h2>Kết quả của em</h2><p id="kqai"></p></div><div id="kqds"></div></section>
+</main>
+
+<footer><div><div class="logo">Tường trình</div><p style="margin-top:10px;max-width:32ch">Kể lại sự việc đã xảy ra một cách trung thực, đầy đủ, đúng thể thức.</p></div>
+<div><h3>Bài tập</h3><button data-di="xep">Sắp xếp các phần</button><button data-di="chon">Chọn văn bản</button><button data-di="dien">Điền mẫu</button><button data-di="viet">Viết bài</button></div>
+<div><h3>Chín phần cần nhớ</h3><ol id="chin"></ol></div>
+<p class="cuoi">Thể thức theo bài Viết văn bản tường trình, Ngữ văn 7. Các bài mẫu được soạn riêng cho trang này; tên người, tên trường là giả định.</p></footer>
+</div>
+<dialog id="hop" aria-labelledby="hopten"></dialog>
+<dialog id="hoi" aria-labelledby="hoiten"><form method="dialog" id="hoiform"><div class="dauhop"><h2 id="hoiten">Em là ai?</h2></div><label>Họ và tên<input id="hoten2" required maxlength="60" autocomplete="off"></label><label>Lớp<input id="lop2" required maxlength="20" autocomplete="off"></label><div class="hang"><button class="nut chinh" value="ok">Lưu tên</button><button class="nut" type="button" id="hoidong">Để sau</button></div></form></dialog>
+<div id="bao" role="status" hidden></div>
+
+<script>
+/* ===== DÀNH CHO GIÁO VIÊN =====
+   Nếu đưa trang lên nơi khác (không chạy trong Apps Script),
+   dán địa chỉ ứng dụng web kết thúc bằng /exec vào giữa hai dấu nháy: */
+const LINK_GOOGLE_SHEET = "";
+</script>
+<script>
+{
+const PHAN=['Quốc hiệu, tiêu ngữ','Địa điểm, thời gian viết','Tên văn bản','Nơi nhận','Thông tin người viết','Diễn biến sự việc','Nguyên nhân, hậu quả, trách nhiệm','Lời hứa, cam đoan','Chữ kí, họ tên'];
+/* Mỗi mẫu: tt = tình huống cho học sinh; trong bài, [[đáp án|đáp án khác::gợi ý]] là chỗ trống của bài Điền mẫu */
+const MAU=[
+/* tk, hq: nhóm từ khoá để chấm dòng "Về việc" và phần hậu quả (mỗi nhóm cần có ít nhất một từ) */
+{id:'mat-xe',tk:['mất','xe'],hq:['mất|không có|không còn|đi bộ|không thể'],ten:'Mất xe đạp',nhom:'do',nen:'do',lop:'7A2',
+tt:'Em là Nguyễn Minh Khôi, lớp 7A2. Lúc 11 giờ 30 phút, ngày 14/10/2026, tan học, em ra nhà xe thì không thấy chiếc xe đạp màu xanh của mình. Buổi sáng em vội vào lớp nên quên khoá xe. Bây giờ em không có xe để đi học. Bác bảo vệ dặn em viết tường trình gửi Ban Giám hiệu.',
+ngay:'14 tháng 10',ve:'mất xe đạp tại nhà xe của trường',gui:'[[Ban Giám hiệu|BGH::gửi ai]]',
+db:'Khoảng 6 giờ 45 phút sáng, ngày 14/10/2026, em gửi chiếc xe đạp màu xanh ở dãy B của nhà xe rồi vào lớp. Đến [[11 giờ 30 phút::giờ, phút]] cùng ngày, em ra lấy xe thì không thấy xe đâu. Em đã cùng bác bảo vệ tìm khắp nhà xe nhưng không có.',
+nn:['Nguyên nhân một phần là do em vội vào lớp nên quên [[khoá xe|khoá|không khoá xe::việc đã quên]].','em bị mất xe đạp, không có phương tiện đi học','Em nhận trách nhiệm vì đã không cẩn thận giữ gìn tài sản của mình.'],
+cd:'Em kính mong nhà trường hỗ trợ tìm lại chiếc xe. Em xin cam đoan những điều trên là đúng sự thật.',ky:'Nguyễn Minh Khôi'},
+{id:'nham-xe',tk:['nhầm','xe'],hq:['chờ|đợi|không có xe|về muộn|về trễ'],ten:'Lấy nhầm xe của bạn',nhom:'do',nen:'trang',lop:'7A5',
+tt:'Em là Trần Bảo Ngọc, lớp 7A5. Lúc 17 giờ, ngày 21/9/2026, sau buổi học, em lấy nhầm xe đạp của bạn Hà Vy vì hai chiếc cùng kiểu, cùng màu trắng. Về đến nhà em mới phát hiện và mang xe trở lại. Bạn Vy phải chờ ở trường gần một giờ. Bác bảo vệ yêu cầu em viết tường trình gửi phòng bảo vệ.',
+ngay:'21 tháng 9',ve:'lấy nhầm xe đạp của bạn',gui:'[[Phòng bảo vệ|bác bảo vệ::gửi ai]]',
+db:'Vào lúc 17 giờ, ngày 21/9/2026, sau khi tan học, em ra nhà xe và dắt một chiếc xe đạp màu trắng về nhà. Khi về đến nơi, em thấy trên xe có dán tên bạn [[Hà Vy|Vy::tên bạn]]. Em nhận ra mình lấy nhầm nên đã đem xe trở lại trường ngay và trả cho bạn.',
+nn:['Nguyên nhân là do hai chiếc xe cùng kiểu, cùng màu [[trắng::màu xe]] và em không kiểm tra kĩ trước khi lấy.','bạn Vy không có xe về, phải chờ ở trường gần một giờ','Em nhận trách nhiệm về sự bất cẩn của mình.'],
+cd:'Em đã xin lỗi bạn Vy và xin hứa sẽ kiểm tra kĩ xe trước khi ra về. Em xin cam đoan lời tường trình trên là đúng sự thật.',ky:'Trần Bảo Ngọc'},
+{id:'may-tinh',tk:['hỏng|vỡ|hư|rơi','máy tính'],hq:['vỡ|hỏng|hư|bể|nứt|không có máy'],ten:'Làm hỏng máy tính của bạn',nhom:'hong',nen:'vang',lop:'7A1',
+tt:'Em là Lê Gia Huy, lớp 7A1. Trong giờ ra chơi buổi sáng, ngày 6/10/2026, em mượn máy tính cầm tay của bạn Quốc Anh. Em vừa đi vừa bấm máy nên làm máy rơi xuống nền gạch, màn hình bị vỡ. Cô Phạm Thu Hằng, giáo viên chủ nhiệm, yêu cầu em viết tường trình.',
+ngay:'6 tháng 10',ve:'làm hỏng máy tính cầm tay của bạn',gui:'[[Cô Phạm Thu Hằng|Phạm Thu Hằng::gửi ai]], [[giáo viên chủ nhiệm|GVCN::chức vụ]]',
+db:'Trong giờ [[ra chơi::thời điểm]] buổi sáng, ngày 6/10/2026, tại phòng học của lớp, em mượn máy tính cầm tay của bạn Quốc Anh để làm bài tập Toán. Khi đang đi về chỗ ngồi, em tuột tay làm máy rơi xuống nền gạch.',
+nn:['Nguyên nhân là do em vừa đi vừa [[bấm máy|bấm máy tính|bấm::việc đang làm]], không chú ý.','màn hình máy tính bị vỡ, bạn Quốc Anh không có máy để dùng trong tiết Toán','Lỗi hoàn toàn thuộc về em.'],
+cd:'Em đã xin lỗi bạn và xin phép được sửa hoặc đền máy cho bạn. Em xin cam đoan những điều trên là đúng sự thật.',ky:'Lê Gia Huy'},
+{id:'da-ngoai',tk:['dã ngoại'],hq:['lo|đi tìm|không biết'],ten:'Tự ý đi dã ngoại',nhom:'an',nen:'trang',lop:'7A3',
+tt:'Em là Đỗ Hoài An, lớp trưởng lớp 7A3. Sáng Chủ nhật, ngày 8/11/2026, em khởi xướng cho 9 bạn trong lớp đạp xe đến công viên ven sông dã ngoại mà chưa xin phép gia đình và nhà trường. Nhiều phụ huynh lo lắng, phải đi tìm con. Hôm sau, thầy Vũ Quang Dũng, giáo viên chủ nhiệm, yêu cầu em viết tường trình.',
+ngay:'9 tháng 11',ve:'tự tổ chức dã ngoại khi chưa xin phép',gui:'[[Thầy Vũ Quang Dũng|Vũ Quang Dũng::gửi ai]], giáo viên chủ nhiệm',vai:'lớp trưởng',
+db:'Sáng Chủ nhật, ngày 8/11/2026, em rủ [[9|chín::số bạn]] bạn trong lớp đạp xe đến công viên ven sông để dã ngoại. Chúng em xuất phát lúc 7 giờ và về đến nhà lúc 11 giờ. Trong chuyến đi không có bạn nào gặp tai nạn.',
+nn:['Nguyên nhân là do em muốn tạo bất ngờ cho các bạn nên chưa [[xin phép::việc chưa làm]] gia đình và thầy.','nhiều phụ huynh lo lắng, phải đi tìm con','Là người khởi xướng, em nhận trách nhiệm chính về việc này.'],
+cd:'Em xin lỗi thầy và phụ huynh các bạn. Em xin hứa từ nay sẽ xin phép trước khi tổ chức hoạt động tập thể. Em cam đoan nội dung trên là đúng sự thật.',ky:'Đỗ Hoài An'},
+{id:'nop-cham',tk:['nộp','chậm|muộn|trễ'],hq:['thi đua|trừ điểm|ảnh hưởng|chưa có bài|không có bài|chậm|tiến độ'],ten:'Nộp bài chậm',nhom:'noi',nen:'xanh',lop:'7A4',
+tt:'Em là Phan Nhật Linh, lớp 7A4. Hôm nay, ngày 22/10/2026, lớp phải nộp bài tập làm văn cho cô Lâm Mỹ Duyên, giáo viên Ngữ văn, nhưng em chưa có bài. Từ ngày 20/10, mẹ em bị ốm nên em phải trông em nhỏ. Vì em nộp chậm, tổ bị trừ điểm thi đua. Em viết tường trình và xin nộp bài vào ngày 24/10.',
+ngay:'22 tháng 10',ve:'nộp bài tập làm văn chậm',gui:'[[Cô Lâm Mỹ Duyên|Lâm Mỹ Duyên::gửi ai]], giáo viên Ngữ văn',
+db:'Theo lịch, lớp em phải nộp bài tập làm văn vào hôm nay, ngày 22/10/2026. Đến đầu tiết học, em mới viết xong phần mở bài nên chưa có bài để nộp cho cô.',
+nn:['Nguyên nhân là do từ ngày 20/10, [[mẹ|mẹ em::ai bị ốm]] em bị ốm, em phải trông em nhỏ nên không sắp xếp kịp thời gian.','tổ em bị trừ điểm thi đua','Em cũng có lỗi vì không báo với cô sớm hơn.'],
+cd:'Em xin phép được nộp bài vào ngày [[24/10|24/10/2026|24 tháng 10::ngày nộp bù]] và xin hứa không để việc này lặp lại. Em cam đoan những điều trên là đúng sự thật.',ky:'Phan Nhật Linh'},
+{id:'vo-kinh',tk:['vỡ|bể','kính'],hq:['kính|cửa sổ','vỡ|bể|hỏng|hư'],ten:'Đá bóng làm vỡ kính',nhom:'hong',nen:'trang',lop:'7A6',
+tt:'Em là Bùi Đức Thịnh, lớp 7A6. Lúc 9 giờ 20 phút, ngày 5/11/2026, em đá bóng ở hành lang tầng 2 cùng hai bạn, bóng bay trúng làm vỡ một ô kính cửa sổ phòng 7A7. Không ai bị thương. Thầy Hồ Văn Lộc, giám thị, yêu cầu em viết tường trình.',
+ngay:'5 tháng 11',ve:'đá bóng làm vỡ kính cửa sổ',gui:'[[Thầy Hồ Văn Lộc|Hồ Văn Lộc::gửi ai]], [[giám thị::chức vụ]]',
+db:'Vào lúc [[9 giờ 20 phút::giờ, phút]], ngày 5/11/2026, em cùng hai bạn trong lớp đá bóng ở [[hành lang::địa điểm]] tầng 2. Em sút mạnh, bóng bay trúng cửa sổ phòng học lớp 7A7.',
+nn:['Nguyên nhân là do chúng em chơi bóng sai nơi quy định.','một ô kính cửa sổ bị vỡ, rất may không có ai bị thương','Em là người sút bóng nên xin nhận trách nhiệm chính.'],
+cd:'Em xin báo với gia đình để bồi thường ô kính và xin hứa chỉ chơi bóng ở sân thể dục. Em xin cam đoan lời tường trình là đúng sự thật.',ky:'Bùi Đức Thịnh'},
+{id:'thi-nghiem',tk:['vỡ|bể','dụng cụ|bình'],hq:['vỡ|bể|hỏng|dừng'],ten:'Làm vỡ dụng cụ thí nghiệm',nhom:'hong',nen:'hong',lop:'7A2',
+tt:'Em là Võ Thanh Trúc, lớp 7A2. Trong tiết 4, ngày 12/11/2026, ở phòng thí nghiệm, em để dụng cụ sát mép bàn, khi với tay lấy giấy lọc thì làm rơi vỡ một bình tam giác. Nhóm em phải dừng thực hành. Cô Ngô Kim Yến, giáo viên Khoa học tự nhiên, yêu cầu em viết tường trình.',
+ngay:'12 tháng 11',ve:'làm vỡ dụng cụ thí nghiệm',gui:'[[Cô Ngô Kim Yến|Ngô Kim Yến::gửi ai]], giáo viên Khoa học tự nhiên',
+db:'Trong tiết 4, ngày 12/11/2026, nhóm em thực hành tại [[phòng thí nghiệm::địa điểm]]. Khi với tay lấy giấy lọc ở phía cuối bàn, em chạm vào bình tam giác làm bình rơi xuống đất. Em đã báo ngay với cô và không tự nhặt mảnh vỡ.',
+nn:['Nguyên nhân là do em để dụng cụ sát [[mép bàn|cạnh bàn::vị trí]], chưa làm đúng nội quy.','một bình tam giác bị vỡ và nhóm em phải dừng thực hành','Em nhận trách nhiệm về sự việc này.'],
+cd:'Em xin hứa sẽ sắp xếp dụng cụ gọn gàng và làm đúng nội quy. Em xin cam đoan những điều trên là đúng sự thật.',ky:'Võ Thanh Trúc'},
+{id:'di-muon',tk:['muộn|trễ'],hq:['thi đua|trừ điểm|gián đoạn|ảnh hưởng|muộn|trễ'],ten:'Đi học muộn',nhom:'noi',nen:'trang',lop:'7A8',
+tt:'Em là Huỳnh Tấn Phát, lớp 7A8. Lúc 7 giờ 20 phút, ngày 25/11/2026, em mới đến trường, muộn 20 phút so với giờ vào lớp. Trên đường đi, xe đạp của em bị thủng lốp. Vì em đến muộn, lớp bị trừ điểm thi đua. Thầy Đinh Công Minh, giáo viên chủ nhiệm, yêu cầu em viết tường trình.',
+ngay:'25 tháng 11',ve:'đi học muộn',gui:'[[Thầy Đinh Công Minh|Đinh Công Minh::gửi ai]], [[giáo viên chủ nhiệm|GVCN::chức vụ]]',
+db:'Sáng thứ Tư, ngày 25/11/2026, em rời nhà lúc 6 giờ 35 phút như mọi hôm. Đi được nửa đường thì xe đạp gặp sự cố, em phải dắt bộ đi tìm chỗ sửa. Em đến trường lúc [[7 giờ 20 phút::giờ, phút]], muộn 20 phút so với giờ vào lớp.',
+nn:['Nguyên nhân là do xe bị thủng [[lốp|lốp xe|bánh|vỏ::bộ phận của xe]] và em không kiểm tra xe từ tối hôm trước.','tiết học bị gián đoạn và lớp bị trừ điểm thi đua','Em xin nhận khuyết điểm.'],
+cd:'Em xin hứa sẽ kiểm tra xe thường xuyên và đi học sớm hơn. Em xin cam đoan lời tường trình trên là đúng sự thật.',ky:'Huỳnh Tấn Phát'},
+{id:'mat-sach',tk:['mất','sách'],hq:['mất|không có sách|thiếu|không còn'],ten:'Làm mất sách thư viện',nhom:'do',nen:'do',lop:'7A3',
+tt:'Em là Dương Khánh Vân, lớp 7A3. Em mượn của thư viện cuốn "Dế Mèn phiêu lưu kí". Chiều thứ Tư, ngày 2/12/2026, em để quên sách trên xe buýt và không tìm lại được. Thư viện bị mất một cuốn sách, các bạn khác không có sách để mượn. Hôm sau, em viết tường trình gửi cô Tạ Thị Hoa, cán bộ thư viện.',
+ngay:'3 tháng 12',ve:'làm mất sách của thư viện',gui:'[[Cô Tạ Thị Hoa|Tạ Thị Hoa::gửi ai]], cán bộ thư viện',
+db:'Em có mượn của thư viện cuốn "Dế Mèn phiêu lưu kí". Chiều thứ Tư, ngày 2/12/2026, em mang sách ra đọc trên [[xe buýt|xe bus::địa điểm]]. Khi xuống xe, em để quên sách trên ghế. Em đã liên hệ với bến xe nhưng không tìm lại được.',
+nn:['Nguyên nhân là do em [[bất cẩn|để quên|sơ ý|không cẩn thận|quên::vì sao mất]], không kiểm tra đồ đạc trước khi xuống xe.','thư viện bị mất một cuốn sách, các bạn khác không có sách để mượn','Em nhận trách nhiệm về việc này.'],
+cd:'Em xin được mua đền cuốn sách mới cho thư viện và hứa sẽ giữ gìn sách cẩn thận hơn. Em xin cam đoan những điều trên là đúng sự thật.',ky:'Dương Khánh Vân'},
+{id:'dong-phuc',tk:['đồng phục'],hq:['thi đua|trừ điểm|vi phạm|nội quy|ghi tên'],ten:'Không mặc đồng phục',nhom:'noi',nen:'trang',lop:'7A1',
+tt:'Em là Mai Quốc Bảo, lớp 7A1. Lúc 6 giờ 50 phút, ngày 9/12/2026, em mặc áo thun đến trường vì đồng phục giặt chưa khô. Đội cờ đỏ ghi tên em tại cổng trường và lớp bị trừ điểm thi đua. Cô Phạm Thu Hằng, giáo viên chủ nhiệm, yêu cầu em viết tường trình.',
+ngay:'9 tháng 12',ve:'không mặc đồng phục khi đến trường',gui:'[[Cô Phạm Thu Hằng|Phạm Thu Hằng::gửi ai]], giáo viên chủ nhiệm',
+db:'Lúc 6 giờ 50 phút, ngày 9/12/2026, em mặc áo thun đi học. Khi đến [[cổng trường|cổng::địa điểm]], em được đội [[cờ đỏ|sao đỏ::tên đội]] nhắc nhở và ghi tên vào sổ theo dõi.',
+nn:['Nguyên nhân là do tối hôm trước em giặt đồng phục muộn nên sáng ra áo chưa [[khô::tình trạng áo]].','em vi phạm nội quy nhà trường và lớp bị trừ điểm thi đua','Em xin nhận lỗi về sự thiếu chuẩn bị của mình.'],
+cd:'Em xin hứa sẽ chuẩn bị đồng phục từ sớm và thực hiện đúng nội quy. Em xin cam đoan những điều trên là đúng sự thật.',ky:'Mai Quốc Bảo'},
+{id:'dien-thoai',tk:['điện thoại'],hq:['gián đoạn|ảnh hưởng|tạm giữ|bị giữ|mất tập trung|thu'],ten:'Dùng điện thoại trong giờ học',nhom:'noi',nen:'vang',lop:'7A5',
+tt:'Em là Lý Ngọc Hân, lớp 7A5. Trong tiết 2, ngày 30/9/2026, em mở điện thoại xem tin nhắn khi chưa được thầy cho phép. Tiết học bị gián đoạn, điện thoại của em bị tạm giữ. Thầy Cao Trí Dũng, giáo viên Lịch sử và Địa lí, yêu cầu em viết tường trình.',
+ngay:'30 tháng 9',ve:'sử dụng điện thoại trong giờ học',gui:'[[Thầy Cao Trí Dũng|Cao Trí Dũng::gửi ai]], giáo viên Lịch sử và Địa lí',
+db:'Trong [[tiết 2|2|tiết hai::tiết mấy]], ngày 30/9/2026, khi thầy đang giảng bài, em lấy điện thoại trong cặp ra xem [[tin nhắn::nội dung đã xem]]. Thầy phát hiện và nhắc nhở em trước lớp.',
+nn:['Nguyên nhân là do em tò mò, chưa tự giác chấp hành nội quy về sử dụng điện thoại.','tiết học bị gián đoạn và điện thoại của em bị tạm giữ','Em nhận hoàn toàn trách nhiệm.'],
+cd:'Em xin lỗi thầy và xin hứa chỉ dùng điện thoại khi được thầy cô cho phép. Em xin cam đoan lời tường trình là đúng sự thật.',ky:'Lý Ngọc Hân'},
+{id:'bi-nga',tk:['ngã|té'],hq:['trầy|xước|đầu gối|cổ chân|bị thương|đau'],ten:'Chứng kiến bạn bị ngã',nhom:'an',nen:'trang',lop:'7A7',
+tt:'Em là Tôn Nữ Diệu My, lớp 7A7. Lúc 15 giờ 10 phút, ngày 17/11/2026, em thấy bạn Trung Kiên, lớp 7A6, trượt ngã ở cầu thang khu B vì sàn ướt. Bạn bị trầy đầu gối và đau cổ chân. Em đưa bạn xuống phòng y tế. Ban Giám hiệu yêu cầu em viết tường trình với tư cách người chứng kiến.',
+ngay:'17 tháng 11',ve:'một bạn học sinh bị ngã ở cầu thang',gui:'[[Ban Giám hiệu|BGH::gửi ai]]',vai2:', là người [[chứng kiến::tư cách của người viết]] sự việc',
+db:'Vào lúc 15 giờ 10 phút, ngày 17/11/2026, em đang đi xuống [[cầu thang::địa điểm]] khu B thì thấy bạn Trung Kiên, lớp 7A6, đi phía trước bị trượt chân ngã. Em đã đỡ bạn dậy và cùng một bạn khác đưa bạn xuống phòng y tế.',
+nn:['Theo quan sát của em, nguyên nhân là do sàn cầu thang bị [[ướt::tình trạng sàn]] sau cơn mưa.','bạn Kiên bị trầy đầu gối và đau cổ chân','Em không có lỗi trong sự việc nhưng xin chịu trách nhiệm về lời kể của mình.'],
+cd:'Em đề nghị nhà trường đặt biển báo ở cầu thang khi trời mưa. Em xin cam đoan những điều trên là đúng với những gì em nhìn thấy.',ky:'Tôn Nữ Diệu My'}
+];
+MAU.forEach((m)=>{const [d,t]=m.ngay.split(' tháng ');m.tt+=' Bản tường trình được viết tại TP. Hồ Chí Minh, trường THCS Hoa Phượng, ngày '+d+'/'+t+'/2026.';m.nn=m.nn[0]+' Hậu quả là [['+m.nn[1]+'::nêu hậu quả của sự việc]]. '+m.nn[2];m.ai='Em tên là [['+m.ky+'::họ tên học sinh]], '+(m.vai||'học sinh')+' lớp [['+m.lop+'::lớp]]'+(m.vai2||'')+'. Em xin tường trình sự việc như sau:'});
+/* Bài Chọn văn bản: d = vị trí đáp án đúng trong c */
+const CHON=[
+{t:'Trong giờ trực nhật, em lỡ tay làm vỡ lọ hoa ở phòng truyền thống. Cô Tổng phụ trách yêu cầu em trình bày lại sự việc.',d:0,
+c:[['BẢN TƯỜNG TRÌNH','Về việc làm vỡ lọ hoa ở phòng truyền thống','Cô Tổng phụ trách Đội','Em xin tường trình sự việc như sau…'],['ĐƠN XIN PHÉP','Xin thay lọ hoa phòng truyền thống','Ban Giám hiệu nhà trường','Em làm đơn này kính xin…'],['BIÊN BẢN','Họp tổ trực nhật tuần 8','','Thời gian, thành phần tham dự…']],
+g:'Sự việc đã xảy ra, gây hậu quả và người có thẩm quyền cần hiểu rõ, nên phải viết bản tường trình.'},
+{t:'Em bị sốt, bác sĩ dặn nghỉ ngơi. Ngày mai em muốn nghỉ học một buổi.',d:1,
+c:[['BẢN TƯỜNG TRÌNH','Về việc bị sốt','Cô giáo chủ nhiệm','Em xin tường trình sự việc như sau…'],['ĐƠN XIN NGHỈ HỌC','','Cô giáo chủ nhiệm','Em làm đơn này xin phép cô cho em nghỉ học…'],['THÔNG BÁO','Về việc nghỉ học','','Xin thông báo đến các bạn trong lớp…']],
+g:'Em đang xin một điều sắp diễn ra nên cần viết đơn. Tường trình dùng để kể lại sự việc đã xảy ra.'},
+{t:'Chiều mưa, em cầm nhầm áo mưa của bạn cùng lớp. Thầy giám thị yêu cầu em viết tường trình. Tên văn bản nào phù hợp nhất?',d:2,
+c:[['BẢN TƯỜNG TRÌNH','Về một chuyện buồn của em','Thầy giám thị','Em xin tường trình với thầy…'],['BẢN TƯỜNG TRÌNH','Về việc giữ gìn áo mưa','Thầy giám thị','Em xin tường trình với thầy…'],['BẢN TƯỜNG TRÌNH','Về việc cầm nhầm áo mưa của bạn','Thầy giám thị','Em xin tường trình với thầy…']],
+g:'Dòng "Về việc…" phải nêu ngắn gọn, đúng sự việc cần tường trình.'},
+{t:'Lớp họp bàn kế hoạch hội trại. Em là thư kí, cần ghi lại ý kiến và kết luận của cuộc họp.',d:0,
+c:[['BIÊN BẢN','Họp lớp về kế hoạch hội trại','','Thời gian, địa điểm, thành phần tham dự…'],['BẢN TƯỜNG TRÌNH','Về việc họp lớp','Cô giáo chủ nhiệm','Em xin tường trình sự việc như sau…'],['ĐƠN ĐỀ NGHỊ','Tổ chức hội trại','Ban Giám hiệu nhà trường','Lớp em làm đơn này đề nghị…']],
+g:'Ghi lại diễn biến và kết luận của một cuộc họp thì dùng biên bản.'},
+{t:'Hai bạn va xe vào nhau trong nhà xe. Em đứng gần đó và nhìn thấy. Thầy giám thị nhờ em viết lại sự việc.',d:1,
+c:[['BẢN KIỂM ĐIỂM','','Thầy giám thị','Em xin tự kiểm điểm lỗi của mình…'],['BẢN TƯỜNG TRÌNH','Về việc hai bạn va xe trong nhà xe','Thầy giám thị','Em là người chứng kiến, xin tường trình như sau…'],['BẢN TƯỜNG TRÌNH','Về việc em gây va xe trong nhà xe','Thầy giám thị','Em là người gây ra sự việc, xin tường trình…']],
+g:'Người viết phải nói rõ tư cách của mình. Ở đây em là người chứng kiến, không phải người gây ra.'},
+{t:'Lớp vừa hoàn thành đợt quyên góp sách cũ. Cô Tổng phụ trách cần biết kết quả: bao nhiêu cuốn, bao nhiêu bạn tham gia.',d:2,
+c:[['BẢN TƯỜNG TRÌNH','Về việc quyên góp sách cũ','Cô Tổng phụ trách Đội','Em xin tường trình sự việc như sau…'],['GIẤY MỜI','Tham gia quyên góp sách cũ','Các bạn học sinh','Trân trọng kính mời…'],['BÁO CÁO','Kết quả quyên góp sách cũ','Cô Tổng phụ trách Đội','Lớp em xin báo cáo kết quả như sau…']],
+g:'Tổng hợp kết quả một hoạt động thì dùng báo cáo. Ở đây không có sự việc cần làm rõ trách nhiệm.'},
+{t:'Em nộp bài muộn vì tối qua khu phố mất điện. Đoạn kể nào đúng yêu cầu của bản tường trình?',d:1,
+c:[['BẢN TƯỜNG TRÌNH','Về việc nộp bài chậm','Cô giáo dạy Ngữ văn','Ôi, đêm qua thật là một đêm tối tăm và buồn bã trong cuộc đời em…'],['BẢN TƯỜNG TRÌNH','Về việc nộp bài chậm','Cô giáo dạy Ngữ văn','Từ 19 giờ đến 22 giờ, ngày 11/11, khu phố em mất điện nên em chưa làm xong bài…'],['BẢN TƯỜNG TRÌNH','Về việc nộp bài chậm','Cô giáo dạy Ngữ văn','Bài khó quá, bạn nào cũng nộp muộn chứ không riêng gì em…']],
+g:'Tường trình cần thời gian, sự việc cụ thể, trung thực, lời văn khách quan, không than thở hay đổ lỗi.'},
+{t:'Em làm mất thẻ thư viện. Cô thủ thư muốn biết em mất thẻ khi nào, ở đâu, vì sao.',d:0,
+c:[['BẢN TƯỜNG TRÌNH','Về việc làm mất thẻ thư viện','Cô cán bộ thư viện','Em xin tường trình sự việc như sau…'],['ĐƠN XIN CẤP LẠI THẺ','','Cô cán bộ thư viện','Em làm đơn này kính xin cô cấp lại thẻ…'],['THÔNG BÁO','Tìm thẻ thư viện bị mất','','Bạn nào nhặt được xin liên hệ…']],
+g:'Cô cần hiểu rõ sự việc đã xảy ra nên em viết tường trình. Nếu muốn có thẻ mới, em viết thêm đơn.'}
+];
+/* Đề của bài Viết: không có bài mẫu */
+const DE=[
+['Làm bẩn tường lớp học','Trong giờ Mĩ thuật, em và một bạn đùa nghịch, làm đổ màu nước lên bức tường vừa sơn của lớp. Hãy viết tường trình gửi giáo viên chủ nhiệm.'],
+['Cầm nhầm cặp sách','Sau buổi học thể dục, em cầm nhầm cặp sách của một bạn lớp bên cạnh và về nhà mới phát hiện. Hãy viết tường trình gửi thầy giám thị.'],
+['Máy chiếu bị hỏng','Tổ em trực nhật, khi tắt thiết bị thì máy chiếu của lớp tắt đột ngột và không lên lại được. Hãy viết tường trình gửi thầy cô phụ trách thiết bị.'],
+['Nghỉ học không xin phép','Hôm qua em nghỉ học mà gia đình chưa kịp báo với nhà trường. Hãy viết tường trình gửi giáo viên chủ nhiệm.'],
+['Chứng kiến hai bạn xô xát','Giờ ra chơi, em thấy hai bạn cãi nhau rồi xô đẩy ở sân trường. Hãy viết tường trình với tư cách người chứng kiến, gửi Ban Giám hiệu.'],
+['Sự việc em tự chọn','Chọn một sự việc ngoài ý muốn mà em đã tham gia hoặc chứng kiến, rồi viết bản tường trình gửi người có trách nhiệm giải quyết.']
+];
+
+/* Hình minh hoạ vẽ bằng SVG */
+const f=(c)=>'fill="url(#g'+c+')"';
+const HINH={
+'mat-xe':`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#3b2a55" stroke-width="9"><circle cx="52" cy="112" r="31"/><circle cx="148" cy="112" r="31"/></g><g stroke="#fff3d6" stroke-width="2"><path d="M52 81v62M21 112h62M30 90l44 44M74 90l-44 44M148 81v62M117 112h62M126 90l44 44M170 90l-44 44"/></g><path stroke="url(#gB)" stroke-width="9" d="M52 112 78 66h50L98 112H52M78 66l20 46M128 66l20 46M128 66l-4-18"/><path stroke="#ffd77a" stroke-width="8" d="M124 48h18q9 0 7 10"/><path stroke="#ffd77a" stroke-width="10" d="M66 56h24M78 66l-3-9"/></g><circle cx="98" cy="112" r="9" fill="#ffd77a"/><circle cx="52" cy="112" r="6" fill="#ffd77a"/><circle cx="148" cy="112" r="6" fill="#ffd77a"/>`,
+'nham-xe':`<g transform="rotate(-28 100 90)"><circle cx="62" cy="90" r="34" ${f('Y')}/><circle cx="62" cy="90" r="13" fill="#fbf7ec"/><rect x="92" y="80" width="82" height="20" rx="8" ${f('Y')}/><rect x="138" y="96" width="13" height="20" rx="4" ${f('Y')}/><rect x="158" y="96" width="13" height="26" rx="4" ${f('Y')}/><path d="M40 72q12-12 28-10" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/></g><path d="M66 112q-10 14 4 26" stroke="#8a6cc0" stroke-width="5" fill="none"/><rect x="60" y="126" width="46" height="34" rx="10" ${f('P')}/><circle cx="72" cy="137" r="4" fill="#fbf7ec"/><path d="M82 143h14M74 151h22" stroke="#c8402f" stroke-width="4" stroke-linecap="round"/>`,
+'may-tinh':`<g transform="rotate(10 100 90)"><rect x="58" y="16" width="88" height="150" rx="16" fill="#3f64b5"/><rect x="54" y="13" width="86" height="148" rx="16" ${f('B')}/><rect x="65" y="26" width="64" height="35" rx="7" fill="#fbf7ec"/><path d="m84 26 9 14-8 8 11 13M93 40l16-6 20 9M85 48l-20 4" stroke="#c8402f" stroke-width="2.5" fill="none"/>${[0,1,2,3].map(r=>[0,1,2].map(c=>`<rect x="${65+c*23}" y="${72+r*20}" width="18" height="14" rx="5" fill="${c==2?'#ff8d6b':'#fff'}"/>`).join('')).join('')}</g>`,
+'da-ngoai':`<path d="M80 34q0-20 20-20t20 20" fill="none" stroke="#a8342a" stroke-width="8"/><rect x="38" y="84" width="26" height="54" rx="12" ${f('Y')}/><rect x="136" y="84" width="26" height="54" rx="12" ${f('Y')}/><path d="M54 74q0-46 46-46t46 46v70q0 16-16 16H70q-16 0-16-16z" ${f('R')}/><path d="M58 72q0-38 42-38t42 38v14q-42 16-84 0z" fill="#ffb5c0"/><rect x="92" y="80" width="16" height="26" rx="6" ${f('Y')}/><rect x="70" y="112" width="60" height="38" rx="12" fill="#a8342a"/><path d="M80 122h40" stroke="#ffd77a" stroke-width="5" stroke-linecap="round"/><path d="M66 62q4-18 20-22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>`,
+'nop-cham':`<g transform="rotate(-9 100 90)"><rect x="56" y="24" width="98" height="132" rx="10" fill="#b53527"/><rect x="60" y="22" width="92" height="130" rx="6" fill="#fff"/><rect x="50" y="18" width="98" height="132" rx="10" ${f('R')}/><rect x="70" y="42" width="60" height="34" rx="8" fill="#fbf7ec"/><path d="M80 54h40M80 64h26" stroke="#c8402f" stroke-width="4" stroke-linecap="round"/>${[0,1,2,3,4,5].map(i=>`<rect x="42" y="${31+i*20}" width="18" height="7" rx="3.5" fill="#ffd77a"/>`).join('')}</g><g transform="rotate(38 142 116)"><rect x="134" y="62" width="16" height="78" ${f('Y')}/><path d="m134 140 8 18 8-18z" fill="#ffe9c4"/><path d="m139.500 152 2.500 6 2.500-6z" fill="#3b2a55"/><rect x="134" y="50" width="16" height="14" rx="5" fill="#ffb5c0"/></g>`,
+'vo-kinh':`<rect x="26" y="22" width="100" height="112" rx="10" ${f('Y')}/><rect x="37" y="33" width="78" height="90" rx="3" fill="#bfe0ec"/><path d="M76 33v28M37 78h20" stroke="#ffd77a" stroke-width="7"/><path d="m92 58 10 16 13-5v54H72l-4-18-20 2 15-19-14-14 21 1 6-18 8 11z" fill="#4d7f99"/><path d="M63 88 42 98M76 60l-8-18M102 74l10-20" stroke="#fff" stroke-width="2.500"/><circle cx="136" cy="118" r="38" ${f('W')}/><clipPath id="cb"><circle cx="136" cy="118" r="38"/></clipPath><g clip-path="url(#cb)"><path d="m136 100 17 12-6 20h-22l-6-20z" fill="#c8402f"/><path d="M136 100V82M153 112l19-5M147 132l10 17M125 132l-10 17M119 112l-19-5" stroke="#c8402f" stroke-width="4"/><path d="m122 81 14 7 14-7zM173 106l-3 15 4 3zM99 106l3 15-4 3zM156 150l-2-9 11 0zM116 150l2-9-11 0z" fill="#c8402f"/></g>`,
+'thi-nghiem':`<path d="M84 26h32v44l38 68q8 20-14 20H60q-22 0-14-20l38-68z" fill="#fbf7ec" opacity=".85"/><path d="m68 100 64 0 20 38q6 16-12 16H60q-18 0-12-16z" ${f('L')}/><ellipse cx="100" cy="100" rx="32" ry="6" fill="#b9a6ee"/><rect x="77" y="17" width="46" height="13" rx="6.500" ${f('Y')}/><circle cx="84" cy="128" r="8" fill="#d9cdfa"/><circle cx="110" cy="138" r="5" fill="#d9cdfa"/><circle cx="116" cy="116" r="6" fill="#d9cdfa"/><path d="M92 38v36L74 106" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="m137 112-13 4 3 10-14 5M124 116l-9-7" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`,
+'di-muon':`<path d="m64 146-14 18M136 146l14 18" stroke="#c98a12" stroke-width="12" stroke-linecap="round"/><circle cx="56" cy="38" r="21" ${f('P')}/><circle cx="144" cy="38" r="21" ${f('P')}/><path d="M100 34V18M88 16h24" stroke="#c98a12" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="96" r="62" ${f('Y')}/><circle cx="100" cy="96" r="46" fill="#fffaf0"/>${[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>`<path d="M100 56v${a%90?4:8}" transform="rotate(${a} 100 96)" stroke="#5a1f18" stroke-width="4" stroke-linecap="round"/>`).join('')}<path d="M100 96l31 18" stroke="#c8402f" stroke-width="7" stroke-linecap="round"/><path d="M100 96l17 15" stroke="#5a1f18" stroke-width="4" stroke-linecap="round" transform="rotate(88 100 96)"/><circle cx="100" cy="96" r="6" fill="#c8402f"/>`,
+'mat-sach':`<rect x="34" y="126" width="132" height="30" rx="7" ${f('B')}/><rect x="46" y="132" width="122" height="18" rx="3" fill="#fbf7ec"/><path d="M52 138h114M52 144h114" stroke="#d8cbb0" stroke-width="1.500"/><rect x="46" y="94" width="118" height="30" rx="7" ${f('Y')}/><rect x="42" y="100" width="108" height="18" rx="3" fill="#fbf7ec"/><path d="M42 106h106M42 112h106" stroke="#d8cbb0" stroke-width="1.500"/><g transform="rotate(-9 100 60)"><path d="M100 46Q72 28 38 38v46q34-8 62 8 28-16 62-8V38q-34-10-62 8z" ${f('P')}/><path d="M100 44Q74 28 44 34v44q30-6 56 8 26-14 56-8V34q-30-6-56 10z" fill="#fffaf0"/><path d="M100 44v42M54 46q18-2 36 6M54 58q18-2 36 6M146 46q-18-2-36 6M146 58q-18-2-36 6" stroke="#e39aa5" stroke-width="3" fill="none"/></g>`,
+'dong-phuc':`<path d="M74 28 34 48 20 88l26 10 10-16v72q0 6 6 6h76q6 0 6-6V82l10 16 26-10-14-40-40-20q-26 20-52 0z" ${f('B')}/><path d="M74 28q26 26 52 0l10 6-20 26-16-14-16 14-20-26z" fill="#fbf7ec"/><path d="M100 46v32" stroke="#fbf7ec" stroke-width="7"/><circle cx="100" cy="60" r="3" fill="#3f64b5"/><circle cx="100" cy="72" r="3" fill="#3f64b5"/><rect x="114" y="82" width="22" height="25" rx="5" ${f('Y')}/><path d="M119 94h12" stroke="#c8402f" stroke-width="4"/><path d="m21 82 27 10M179 82l-27 10" stroke="#ffd77a" stroke-width="6"/>`,
+'dien-thoai':`<g transform="rotate(-12 100 90)"><rect x="62" y="12" width="84" height="156" rx="18" fill="#a8342a"/><rect x="58" y="10" width="84" height="156" rx="18" ${f('R')}/><rect x="66" y="22" width="68" height="132" rx="10" fill="#fffaf0"/><rect x="90" y="27" width="20" height="5" rx="2.500" fill="#c8402f"/><rect x="72" y="44" width="44" height="24" rx="10" fill="#abcbd8"/><path d="M80 53h27M80 60h17" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="84" y="76" width="44" height="24" rx="10" fill="#ffb5c0"/><path d="M92 85h27M92 92h17" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="72" y="108" width="36" height="22" rx="10" fill="#abcbd8"/><circle cx="82" cy="119" r="3" fill="#fff"/><circle cx="90" cy="119" r="3" fill="#fff"/><circle cx="98" cy="119" r="3" fill="#fff"/></g><circle cx="150" cy="40" r="17" ${f('B')}/><path d="M150 31v10M150 47v1" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,
+'bi-nga':`<path d="M76 46V34q0-10 10-10h28q10 0 10 10v12" fill="none" stroke="#a8342a" stroke-width="9"/><rect x="30" y="46" width="140" height="102" rx="20" ${f('R')}/><rect x="30" y="86" width="140" height="8" fill="#a8342a" opacity=".45"/><circle cx="100" cy="98" r="33" fill="#fffaf0"/><path d="M100 79v38M81 98h38" stroke="#c8402f" stroke-width="13" stroke-linecap="round"/><path d="M44 74q2-14 16-16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/><g transform="rotate(-24 146 144)"><rect x="112" y="132" width="68" height="25" rx="12.500" ${f('Y')}/><rect x="134" y="132" width="24" height="25" fill="#ffecc0"/><g fill="#d99a2b"><circle cx="141" cy="140" r="2"/><circle cx="151" cy="140" r="2"/><circle cx="141" cy="149" r="2"/><circle cx="151" cy="149" r="2"/></g></g>`
+};
+const svg=(id)=>'<svg viewBox="0 0 200 180" aria-hidden="true">'+HINH[id]+'</svg>';
+
+const $=(i)=>document.getElementById(i),E=(s)=>String(s).replace(/[&<>"']/g,(c)=>'&#'+c.charCodeAt(0)+';');
+$('mausac').innerHTML=Object.entries({R:['#ef6a55','#b93423'],B:['#8fb4f2','#4569bd'],Y:['#ffd35c','#ee9f1c'],P:['#ffc6d0','#ee8397'],L:['#b7a2f0','#7f64c9'],W:['#ffffff','#dfd3c2']}).map(([k,v])=>`<linearGradient id="g${k}" x1=".15" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="${v[0]}"/><stop offset="1" stop-color="${v[1]}"/></linearGradient>`).join('');
+const kho={doc(k,m){try{return JSON.parse(localStorage.getItem('tt7-'+k))??m}catch(e){return m}},ghi(k,v){try{localStorage.setItem('tt7-'+k,JSON.stringify(v))}catch(e){}}};
+const MT='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="';
+const muiten=MT+'M4 10h12M11 5l5 5-5 5" stroke="#fff8ea"/></svg>',len=MT+'m4 13 6-6 6 6"/></svg>',xuong=MT+'m4 7 6 6 6-6"/></svg>';
+let D,hs=kho.doc('hs',{ten:'',lop:''}),bai=kho.doc('bai',[]),henBao;
+const bao=(t)=>{const b=$('bao');b.textContent=t;b.hidden=false;clearTimeout(henBao);henBao=setTimeout(()=>b.hidden=true,4500)};
+const tron=(a)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const so=(d)=>String(Math.round(d*10)/10).replace('.',',');
+
+/* --- Nội dung một văn bản: 9 phần, còn giữ dấu [[ ]] --- */
+const phan=(m)=>['CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - [[Tự do::từ còn thiếu]] - Hạnh phúc','[[TP. Hồ Chí Minh|Hồ Chí Minh|TP. HCM|TPHCM|HCM::địa điểm]], ngày [['+m.ngay.replace(' tháng ','::ngày]] tháng [[')+'::tháng]] năm [[2026::năm]]','BẢN [[TƯỜNG TRÌNH::loại văn bản]]\nVề việc [['+m.ve+'::nêu ngắn gọn sự việc]]','[[Kính gửi::lời mở đầu nơi nhận]]: '+m.gui+', trường [[THCS Hoa Phượng|Hoa Phượng::trường nào]]',m.ai,m.db,m.nn,m.cd,'Người viết tường trình\n(Kí và ghi rõ họ tên)\n[['+m.ky+'::họ tên người viết]]'];
+const sach=(t)=>t.replace(/\[\[(.+?)\]\]/g,(_,x)=>x.split('::')[0].split('|')[0]);
+const dep=(i,h)=>{const d=h.split('\n');return i==0?d[0]+'<br><u>'+d[1]+'</u>':i==2?'<b>'+d[0]+'</b>'+d[1]:i==8?'<b>'+d[0]+'</b><i>'+d[1]+'</i><b>'+d[2]+'</b>':h};
+const to=(m,co)=>phan(m).map((t,i)=>`<div class="p${i}">${co?`<span class="chu">${i+1}. ${PHAN[i]}</span>`:''}<div>${dep(i,E(sach(t)))}</div></div>`).join('');
+
+/* --- Tên học sinh --- */
+const hienTen=()=>{$('toi').textContent=hs.ten?hs.ten+(hs.lop?' · '+hs.lop:''):'Nhập tên, lớp';$('hoten').value=hs.ten;$('lop').value=hs.lop};
+const luuTen=(t,l)=>{hs={ten:t.trim().replace(/\s+/g,' '),lop:l.trim()};kho.ghi('hs',hs)};
+['hoten','lop'].forEach((i)=>$(i).onchange=()=>{luuTen($('hoten').value,$('lop').value);hienTen();veLuoi()});
+let sauTen=null;const hoiTen=(f)=>{sauTen=f||null;$('hoten2').value=hs.ten;$('lop2').value=hs.lop;$('hoi').showModal()};
+$('toi').onclick=()=>hoiTen();$('hoidong').onclick=()=>$('hoi').close();
+$('hoiform').onsubmit=(e)=>{e.preventDefault();const t=$('hoten2').value,l=$('lop2').value;if(!t.trim()||!l.trim()){bao('Em điền đủ họ tên và lớp nhé.');return}luuTen(t,l);hienTen();veLuoi();if(!$('v-kq').hidden)veKq();$('hoi').close();const f=sauTen;sauTen=null;if(f)f()};
+const cuaToi=()=>bai.filter((b)=>b.ten==hs.ten&&b.lop==hs.lop);
+
+/* --- Nộp về Google Sheet --- */
+const coScript=typeof google!='undefined'&&google.script&&google.script.run,noi=coScript||LINK_GOOGLE_SHEET;
+const goi=(ham,d)=>new Promise((ok,hong)=>{const h=setTimeout(()=>hong(new Error('hết giờ')),30000);const x=(r)=>{clearTimeout(h);r&&r.ok?ok(r):hong(new Error(r&&r.loi||'lỗi'))},y=(e)=>{clearTimeout(h);hong(e)};
+ if(coScript)google.script.run.withSuccessHandler(x).withFailureHandler(y)[ham](d);
+ else fetch(LINK_GOOGLE_SHEET,{method:'POST',body:JSON.stringify({...d,viec:ham})}).then((r)=>r.json()).then(x,y)});
+const gui=(b)=>{const {tt,dgv,nx,cham,...d}=b;return goi('nopBai',d)};
+const gvCham=(b)=>b.bai=='Điền mẫu'||b.bai=='Viết bài';
+const capnhat=(b,tt)=>{b.tt=tt;kho.ghi('bai',bai);if(!$('v-kq').hidden)veKq();if(D&&D.b==b)veDien()};
+const guiBai=async(b)=>{if(!noi){capnhat(b,'chua');bao('Đã lưu trên máy này. Trang chưa được nối với Google Sheet của thầy cô.');return false}capnhat(b,'dang');bao('Đang gửi bài…');try{await gui(b);capnhat(b,'roi');bao('Đã gửi kết quả cho thầy cô.');return true}catch(e){capnhat(b,'loi');bao('Chưa gửi được. Vào mục Kết quả để gửi lại.');return false}};
+const nop=(nut,d,sau)=>{const lam=async()=>{nut.disabled=true;const b={ma:Date.now().toString(36)+Math.random().toString(36).slice(2,8),luc:new Date().toLocaleString('vi-VN'),ten:hs.ten,lop:hs.lop,...d};bai.unshift(b);if(sau)sau(b);await guiBai(b);nut.textContent=b.tt=='roi'?'Đã nộp':'Đã lưu bài';veLuoi()};hs.ten&&hs.lop?lam():hoiTen(lam)};
+bai.forEach((b)=>{if(b.tt=='dang')b.tt='loi'});
+/* Hỏi điểm thầy cô chấm: 6 giây một lần khi còn bài chờ, sau 20 phút thì 30 giây một lần. Bài đã có điểm vẫn hỏi thêm 10 phút để nhận lời nhận xét. */
+let dangHoi=false,hoiCuoi=0;
+const hoiDiem=async()=>{const luc=Date.now(),cho=cuaToi().filter((b)=>gvCham(b)&&b.tt=='roi'&&(b.dgv===undefined||luc-b.cham<6e5)).slice(0,20);if(!noi||dangHoi||document.hidden||!cho.length)return;
+ const moi=cho.some((b)=>luc-parseInt(b.ma.slice(0,8),36)<12e5);if(luc-hoiCuoi<(moi?5500:30000))return;dangHoi=true;hoiCuoi=luc;
+ try{const r=await goi('xemDiem',{ma:cho.map((b)=>b.ma)});cho.forEach((b)=>{const k=r.diem[b.ma];if(!k||(k.d===b.dgv&&k.n===b.nx))return;const lanDau=k.d!==b.dgv;b.dgv=k.d;b.nx=k.n;b.cham=b.cham||Date.now();capnhat(b,'roi');if(lanDau)bao('Thầy cô đã chấm bài '+b.vb+': '+so(k.d)+' điểm.')})}catch(e){}dangHoi=false};
+setInterval(hoiDiem,2000);
+
+/* --- Trang văn bản mẫu --- */
+const NHOM=[['','Tất cả'],['do','Mất, nhầm đồ'],['hong','Làm hư hỏng'],['noi','Nội quy'],['an','An toàn']];let nhom='';
+const veLuoi=()=>{$('loc').innerHTML=NHOM.map(([k,t])=>`<button class="nut" data-nhom="${k}" aria-pressed="${k==nhom}">${t}</button>`).join('');
+ const q=$('tim').value.trim().toLowerCase(),da=cuaToi();const ds=MAU.filter((m)=>(!nhom||m.nhom==nhom)&&(!q||(m.ten+' '+m.tt).toLowerCase().includes(q)));
+ $('luoi').innerHTML=ds.map((m)=>{const n=new Set(da.filter((b)=>b.vb==m.ten).map((b)=>b.bai)).size;return `<button class="the" data-mo="${m.id}"><span class="anh ${m.nen}">${svg(m.id)}${n?`<span class="xong">Đã nộp ${n}/2</span>`:''}</span><span class="duoi"><span><h3>${m.ten}</h3><small>${E(sach(m.gui).split(',')[0])}</small></span><span class="tron">${muiten}</span></span></button>`}).join('')||'<p>Không có sự việc nào khớp. Em thử từ khác nhé.</p>'};
+$('loc').onclick=(e)=>{const b=e.target.closest('button');if(b){nhom=b.dataset.nhom;veLuoi()}};$('tim').oninput=veLuoi;
+$('luoi').onclick=(e)=>{const b=e.target.closest('[data-mo]');if(!b)return;const m=MAU.find((x)=>x.id==b.dataset.mo);
+ $('hop').innerHTML=`<div class="dauhop"><h2 id="hopten">${m.ten}</h2><button class="nut" data-dong>Đóng</button></div><p style="margin-bottom:16px">${E(m.tt)}</p><div class="giay co">${to(m,true)}</div><div class="hang dinh"><button class="nut chinh" data-lam="xep">Sắp xếp bài này</button><button class="nut chinh" data-lam="dien">Điền mẫu này</button></div>`;
+ $('hop').showModal();$('hop').scrollTop=0;$('hop').onclick=(v)=>{if(v.target==$('hop')||v.target.closest('[data-dong]'))$('hop').close();const l=v.target.closest('[data-lam]');if(l){$('hop').close();const i=MAU.indexOf(m);l.dataset.lam=='xep'?batXep(i):batDien(i);di(l.dataset.lam)}}};
+
+/* --- Sắp xếp --- */
+let X;const chonMau=MAU.map((m,i)=>`<option value="${i}">${m.ten}</option>`).join('');$('xepchon').innerHTML=$('dienchon').innerHTML=chonMau;
+const batXep=(i)=>{let t;do t=tron([0,1,2,3,4,5,6,7,8]);while(dayDung(t).size>4);X={i,t,lan:0,diem:null,cham:null,bd:Date.now()};$('xepchon').value=i;$('xephinh').innerHTML=svg(MAU[i].id);veXep()};
+/* Nhóm phần dài nhất đang đúng thứ tự với nhau */
+const dayDung=(a)=>{const d=a.map(()=>1),p=a.map(()=>-1);let c=0;a.forEach((v,i)=>{for(let j=0;j<i;j++)if(a[j]<v&&d[j]+1>d[i]){d[i]=d[j]+1;p[i]=j}if(d[i]>d[c])c=i});const s=new Set();for(;c>=0;c=p[c])s.add(a[c]);return s};
+const veXep=()=>{const m=MAU[X.i],ph=phan(m),xong=X.cham&&X.cham.size==9;$('ds').hidden=xong;$('xepxong').hidden=!xong;
+ if(xong)$('xepxong').innerHTML=to(m);
+ else $('ds').innerHTML=X.t.map((k,i)=>{const c=X.cham?(X.cham.has(k)?'dung':'sai'):'';return `<li data-k="${k}" class="${c}"><button class="cam" aria-label="Kéo để di chuyển" tabindex="-1"><svg viewBox="0 0 16 24" fill="#c8402f"><circle cx="4" cy="4" r="2.200"/><circle cx="12" cy="4" r="2.200"/><circle cx="4" cy="12" r="2.200"/><circle cx="12" cy="12" r="2.200"/><circle cx="4" cy="20" r="2.200"/><circle cx="12" cy="20" r="2.200"/></svg></button><div class="chuoi${k>3&&k<8?' lui':''}">${E(sach(ph[k]))}${c?`<span class="kq" style="text-indent:0">${c=='dung'?'Đúng thứ tự':'Cần chuyển chỗ'}</span>`:''}</div><div class="len"><button data-d="-1" aria-label="Đưa lên" ${i?'':'disabled'}>${len}</button><button data-d="1" aria-label="Đưa xuống" ${i<8?'':'disabled'}>${xuong}</button></div></li>`}).join('');
+ $('xepo').innerHTML=xong?`<h3>Đúng thể thức rồi!</h3><div class="diem">${so(X.diem)} điểm</div><p style="margin:10px 0 14px">Điểm tính ở lần kiểm tra đầu. Em đã kiểm tra ${X.lan} lần.</p><div class="hang"><button class="nut chinh" id="xnop">Nộp cho thầy cô</button><button class="nut" id="xlai">Xếp lại</button><button class="nut" id="xtiep">Bài tiếp theo</button></div>`
+ :`<h3>${X.lan?dayDungSo()+'/9 phần đúng thứ tự':'Xếp xong thì kiểm tra'}</h3><p style="margin-bottom:14px">${X.lan?'Chuyển các phần được tô hồng rồi kiểm tra lại. Điểm lần đầu: '+so(X.diem)+'.':'Điểm được tính ở lần kiểm tra đầu tiên, nên em đọc kĩ trước khi bấm.'}</p><button class="nut chinh" id="xkt">Kiểm tra</button>`;
+ if(xong){$('xnop').onclick=(e)=>nop(e.target,{bai:'Sắp xếp',vb:m.ten,diem:X.diem,lan:X.lan,giay:X.giay,ct:'Lần đầu đúng '+X.dau+'/9 phần. Thứ tự xếp lần đầu: '+X.tdau.map((k)=>k+1).join(', '),lam:''});$('xlai').onclick=()=>batXep(X.i);$('xtiep').onclick=()=>batXep((X.i+1)%MAU.length)}
+ else $('xkt').onclick=()=>{X.cham=dayDung(X.t);X.lan++;if(X.diem===null){X.dau=X.cham.size;X.tdau=[...X.t];X.diem=Math.round(X.dau/9*100)/10}X.so=X.cham.size;if(X.so==9)X.giay=Math.round((Date.now()-X.bd)/1000);veXep();$('v-xep').scrollIntoView()}};
+const dayDungSo=()=>X.so;
+$('xepchon').onchange=(e)=>batXep(+e.target.value);
+$('ds').onclick=(e)=>{const b=e.target.closest('[data-d]');if(!b)return;const k=+b.closest('li').dataset.k,i=X.t.indexOf(k),j=i+ +b.dataset.d;[X.t[i],X.t[j]]=[X.t[j],X.t[i]];X.cham=null;veXep();const n=$('ds').children[j].querySelectorAll('.len button');(n[b.dataset.d=='-1'?0:1].disabled?n[b.dataset.d=='-1'?1:0]:n[b.dataset.d=='-1'?0:1]).focus()};
+$('ds').onpointerdown=(e)=>{const c=e.target.closest('.cam')||(e.pointerType=='mouse'&&e.target.closest('.chuoi'));if(!c||e.button)return;e.preventDefault();const li=c.closest('li'),ds=$('ds'),nam=e.clientY-li.getBoundingClientRect().top;let y=e.clientY,chay=true;li.classList.add('keo');
+ const dat=()=>{li.style.transform='';const tren=y-nam,duoi=tren+li.offsetHeight;let p;while((p=li.previousElementSibling)&&tren<giua(p))ds.insertBefore(p,li.nextSibling);while((p=li.nextElementSibling)&&duoi>giua(p))ds.insertBefore(p,li);li.style.transform='translateY('+(tren-li.getBoundingClientRect().top)+'px)'};
+ const giua=(p)=>{const r=p.getBoundingClientRect();return r.top+r.height/2};
+ const cuon=()=>{if(!chay)return;const v=y<90?-9:y>innerHeight-90?9:0;if(v){scrollBy(0,v);dat()}requestAnimationFrame(cuon)};
+ const mv=(v)=>{y=v.clientY;dat()},up=()=>{chay=false;removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);const t=[...ds.children].map((l)=>+l.dataset.k);if(t.join()!=X.t.join()){X.t=t;X.cham=null}veXep()};
+ addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);cuon()};
+
+/* --- Chọn văn bản --- */
+let C;const batChon=()=>{C={t:tron(CHON.map((_,i)=>i)),n:0,kq:[],bd:Date.now()};C.hv=CHON.map((c)=>tron(c.c.map((_,i)=>i)));veChon()};
+const veChon=()=>{const h=$('chonbai');if(C.n==CHON.length){const d=C.kq.filter((x)=>x.d).length,diem=Math.round(d/CHON.length*100)/10;h.innerHTML=`<div class="o do" style="text-align:center;padding:40px 20px"><h3>Em chọn đúng ${d}/${CHON.length} tình huống</h3><div class="diem">${so(diem)} điểm</div><div class="hang" style="justify-content:center;margin-top:20px"><button class="nut chinh" id="cnop">Nộp cho thầy cô</button><button class="nut" id="clai">Làm lại</button></div></div>`;
+ $('cnop').onclick=(e)=>nop(e.target,{bai:'Chọn văn bản',vb:CHON.length+' tình huống',diem,lan:1,giay:C.giay,ct:'Đúng '+d+'/'+CHON.length+(d<CHON.length?'. Chọn sai: '+C.kq.filter((x)=>!x.d).map((x)=>x.t).join(' | '):''),lam:''});$('clai').onclick=batChon;return}
+ const q=C.t[C.n],c=CHON[q],r=C.kq[C.n];
+ h.innerHTML=`<div class="cau"><div class="tien" role="img" aria-label="Câu ${C.n+1} trên ${CHON.length}">${CHON.map((_,i)=>`<i class="${C.kq[i]?(C.kq[i].d?'d':'s'):i==C.n?'n':''}"></i>`).join('')}</div><span>Tình huống ${C.n+1} trên ${CHON.length}</span><p>${E(c.t)}</p></div><div class="luoi" id="luachon">${C.hv[q].map((k)=>{const v=c.c[k],s=r&&(k==c.d?'dung':k==r.c?'sai':'');return `<button class="lua ${s||''}" data-c="${k}" ${r?'disabled':''}><b>${v[0]}</b>${v[1]?`<span>${E(v[1])}</span>`:''}${v[2]?`<span>Kính gửi: ${E(v[2])}</span>`:''}<span class="lui">${E(v[3])}</span>${s?`<em>${s=='dung'?'Văn bản phù hợp':'Em đã chọn, chưa đúng'}</em>`:''}</button>`}).join('')}</div><div aria-live="polite">${r?`<div class="o ${r.d?'xanh':'hong'} hang" style="margin-top:18px;justify-content:space-between"><div style="flex:1 1 320px"><h3>${r.d?'Chính xác':'Chưa đúng'}</h3><p>${E(c.g)}</p></div><button class="nut chinh" id="ctiep">${C.n<CHON.length-1?'Câu tiếp theo':'Xem điểm'}</button></div>`:''}</div>`;
+ $('luachon').onclick=(e)=>{const b=e.target.closest('[data-c]');if(!b||C.kq[C.n])return;const k=+b.dataset.c;C.kq[C.n]={c:k,d:k==c.d,t:c.t.slice(0,60)+'…'};if(C.n==CHON.length-1)C.giay=Math.round((Date.now()-C.bd)/1000);veChon();$('ctiep').focus({preventScroll:true});$('ctiep').scrollIntoView({block:'nearest'})};
+ if(r)$('ctiep').onclick=()=>{C.n++;veChon();$('v-chon').scrollIntoView()}};
+
+/* --- Điền mẫu --- */
+/* So sánh không phân biệt hoa thường, dấu câu, vị trí đặt dấu thanh (hoà/hòa), 9h20/9 giờ 20 phút */
+const chuan=(s)=>s.normalize('NFC').toLowerCase().replace(/(\d+)\s*(?:h|giờ|:)\s*(\d+)\s*(?:phút|ph|p)?/g,'$1 giờ $2 phút').replace(/["“”'.,;:!()–—-]/g,' ').replace(/(^|[^\d])0+(\d)/g,'$1$2').trim().split(/\s+/).map((w)=>{const n=w.normalize('NFD');return n.replace(/[\u0300\u0301\u0303\u0309\u0323]/g,'')+(n.match(/[\u0300\u0301\u0303\u0309\u0323]/g)||[]).join('')}).join(' ').replace(/ky\u0301/g,'ki\u0301');
+const HQ='nêu hậu quả của sự việc',VE='nêu ngắn gọn sự việc';
+/* Ô tự rộng ra theo chữ; ô dài thì xuống dòng */
+const doChu=document.createElement('canvas').getContext('2d');
+const noO=(o)=>{const dai=o.tagName=='TEXTAREA';if(!o.classList.contains('rong')){doChu.font=getComputedStyle(o).font;o.style.width='max('+o.dataset.w+','+Math.ceil(doChu.measureText(o.value).width+26)+'px)'}if(dai){o.style.height='auto';o.style.height=o.scrollHeight+4+'px'}};
+/* Chấp nhận thêm vài chữ quanh đáp án; riêng dòng "Về việc" chỉ cần đủ từ khoá trong m.tk */
+const dungO=(o,v,m)=>{const c=chuan(v),du=(l)=>l.every((k)=>k.split('|').some((x)=>c.includes(chuan(x))));if(o.g==HQ)return c.split(' ').length>2&&du(m.hq);if(o.a.some((a)=>chuan(a)==c))return true;if((' '+c+' ').includes(' '+chuan('không')+' '))return false;if(o.g=='nêu ngắn gọn sự việc')return du(m.tk);return o.a.some((a)=>(' '+c+' ').includes(' '+chuan(a)+' ')&&c.length<=chuan(a).length+20)};
+const batDien=(i)=>{D={i,o:[],b:null,dap:false,canh:false,bd:Date.now()};$('dienchon').value=i;const m=MAU[i];$('dientt').textContent=m.tt;
+ $('dienbai').innerHTML=phan(m).map((t,p)=>{const ds=[];let s=E(t.replace(/\[\[(.+?)\]\]/g,(_,x)=>{const [a,g]=x.split('::');ds.push([a.split('|'),g]);return '\u0001'}));s=dep(p,s).replace(/\u0001/g,()=>{const [a,g]=ds.shift(),n=D.o.length;D.o.push({a,g});const w=Math.max(g.length*.86+3,a[0].length*(p==2?1:.9)+3)+'ch',thuoc=`class="dien${g==HQ?' rong':''}" data-w="${w}" style="${g==HQ?'':'width:'+w}"`;if(g==HQ||g==VE)return `<textarea ${thuoc} data-o="${n}" rows="${g==HQ?2:1}" maxlength="500" placeholder="${E(g)}" aria-label="${E(g)}" spellcheck="false"></textarea>${g==HQ?'\u0002':''}`;return `<input ${thuoc} data-o="${n}" placeholder="${E(g)}" aria-label="${E(g)}" autocomplete="off" spellcheck="false">`});return `<div class="p${p}">${s.replace(/\u0002\. /,'').replace(/(<input[^>]*>)([.,:])/g,'<span style="white-space:nowrap">$1$2</span>')}</div>`}).join('');
+ $('dienbai').querySelectorAll('.dien').forEach((o)=>{o.oninput=()=>{o.classList.remove('sai');noO(o)};o.onkeydown=(e)=>{if(e.key=='Enter'){e.preventDefault();const n=$('dienbai').querySelector('[data-o="'+(+o.dataset.o+1)+'"]');n?n.focus():o.blur()}}});veDien()};
+const veDien=()=>{const n=D.o.length,m=MAU[D.i],b=D.b,os=[...$('dienbai').querySelectorAll('.dien')],het=b&&b.dgv!==undefined;
+ const nutSau='<button class="nut" id="dlai">Điền lại</button><button class="nut" id="dtiep">Mẫu tiếp theo</button>';
+ $('dieno').innerHTML=!b?`<h3>${n} chỗ cần điền</h3><p style="margin-bottom:14px">Phần hậu quả em diễn đạt bằng lời của mình. Đọc lại cả bài trước khi nộp, vì nộp rồi thì không sửa được.</p><button class="nut chinh" id="dnop">Nộp cho thầy cô</button>`
+ :het?`<h3>Thầy cô đã chấm</h3><div class="diem">${so(b.dgv)} điểm</div>${b.nx?`<p style="margin-top:12px;white-space:pre-line;overflow-wrap:anywhere"><b>Nhận xét:</b> ${E(b.nx)}</p>`:''}<div class="hang" style="margin-top:14px">${D.dap?'':'<button class="nut chinh" id="ddap">Xem đáp án</button>'}${nutSau}</div>`
+ :b.tt=='dang'?'<h3>Đang gửi bài…</h3><p>Em giữ nguyên trang này nhé.</p>'
+ :b.tt=='roi'?`<h3>Đã gửi, chờ thầy cô chấm</h3><p style="margin-bottom:14px">Điểm sẽ tự hiện ở đây. Em cũng có thể làm bài khác rồi xem điểm trong mục Kết quả.</p><div class="hang">${nutSau}</div>`
+ :`<h3>${b.tt=='chua'?'Chưa nối với Google Sheet':'Chưa gửi được'}</h3><p style="margin-bottom:14px">${b.tt=='chua'?'Bài chỉ lưu trên máy này, thầy cô chưa nhận được.':'Kiểm tra mạng rồi gửi lại. Bài của em vẫn còn nguyên.'}</p><div class="hang">${noi?'<button class="nut chinh" id="dgui">Gửi lại</button>':''}${nutSau}</div>`;
+ const co=(i,f)=>{if($(i))$(i).onclick=f};
+ co('dlai',()=>batDien(D.i));co('dtiep',()=>{batDien((D.i+1)%MAU.length);$('v-dien').scrollIntoView()});co('dgui',()=>guiBai(b));
+ co('dnop',(e)=>{const trong=os.filter((o)=>!o.value.trim());if(trong.length==n){bao('Em chưa điền chỗ nào.');os[0].focus();return}if(trong.length&&!D.canh){D.canh=true;bao('Còn '+trong.length+' chỗ trống. Em điền nốt, hoặc bấm nộp lần nữa để nộp luôn.');trong[0].focus();return}
+  const kq=os.map((o,i)=>dungO(D.o[i],o.value,m)),dung=kq.filter(Boolean).length;
+  nop(e.target,{bai:'Điền mẫu',vb:m.ten,diem:Math.round(dung/n*100)/10,lan:1,giay:Math.round((Date.now()-D.bd)/1000),ct:'Máy thấy khớp '+dung+'/'+n+' chỗ',lam:os.map((o,i)=>D.o[i].g+': '+(o.value.trim()||'(bỏ trống)')+(kq[i]?'':'  ✗ mẫu: '+D.o[i].a[0])).join('\n')},(b)=>{D.b=b;os.forEach((o)=>o.readOnly=true)})});
+ co('ddap',()=>{os.forEach((o,i)=>{if(dungO(D.o[i],o.value,m))o.classList.add('dung');else{const s=document.createElement('span');s.className='dap';s.textContent=D.o[i].a[0]+(D.o[i].g==HQ?'. ':'');o.replaceWith(s)}});D.dap=true;veDien()})};
+$('dienchon').onchange=(e)=>batDien(+e.target.value);
+
+/* --- Viết bài --- */
+const KH=['Quốc hiệu (viết hoa)\nTiêu ngữ','Địa điểm, ngày … tháng … năm …','Tên văn bản (viết hoa)\nVề việc …','Kính gửi: …','Em tên là gì, học lớp nào? Em là người gây ra, người liên quan hay người chứng kiến?','Sự việc xảy ra lúc nào, ở đâu, có những ai, diễn ra thế nào?','Vì sao xảy ra? Hậu quả ra sao? Em chịu trách nhiệm đến đâu?','Lời đề nghị, lời hứa, lời cam đoan của em','Người viết tường trình\n(Kí và ghi rõ họ tên)'];
+let V={de:0,kieu:0,bd:Date.now()};$('vietchon').innerHTML=DE.map((d,i)=>`<option value="${i}">${d[0]}</option>`).join('');
+const khoa=()=>'viet-'+hs.ten+'-'+hs.lop+'-'+V.de+'-'+V.kieu;
+const gian=(t)=>{t.style.height='auto';t.style.height=t.scrollHeight+4+'px'};
+const veViet=()=>{const l=kho.doc(khoa(),[]);$('vietchon').value=V.de;$('vietde').textContent=DE[V.de][1];$('kieu0').setAttribute('aria-pressed',!V.kieu);$('kieu1').setAttribute('aria-pressed',!!V.kieu);
+ $('vietbai').className='giay'+(V.kieu?'':' co');$('vietbai').innerHTML=V.kieu?'<textarea id="trangtrang" maxlength="15000" aria-label="Bài viết" spellcheck="false" placeholder="Em gõ cả bản tường trình ở đây, bắt đầu từ quốc hiệu và tiêu ngữ…"></textarea>':KH.map((k,i)=>`<div class="p${i}"><label class="chu" for="vt${i}">${i+1}. ${PHAN[i]}</label><textarea id="vt${i}" maxlength="5000" rows="${i>3&&i<8?3:k.split('\n').length}" spellcheck="false" placeholder="${E(k)}"></textarea></div>`).join('');
+ const ts=[...$('vietbai').querySelectorAll('textarea')];ts.forEach((t,i)=>{t.value=l[i]||'';gian(t);t.oninput=()=>{gian(t);kho.ghi(khoa(),ts.map((x)=>x.value));veSoat()}});V.giu=null;veSoat()};
+const chuViet=()=>[...$('vietbai').querySelectorAll('textarea')].map((t)=>t.value.trim()).filter(Boolean).join('\n\n').normalize('NFC');
+const soat=(b)=>{const t=b.toLowerCase(),g=t.search(/kính gửi/),than=g<0?'':t.slice(g),vt=[/cộng h(oà|òa) xã hội/,/ngày\s*\d+\s*tháng/,/bản tường trình/,/kính gửi/,/người (viết|làm)[^\n]*(tường trình|đơn)?\s*(\n|$)|[kK][ýí] (tên|và)/].map((r)=>t.search(r));
+ return [['Quốc hiệu',/cộng h(oà|òa) xã hội chủ nghĩa việt nam/.test(t)],['Tiêu ngữ',/độc lập\s*[-–—]\s*tự do\s*[-–—]\s*hạnh phúc/.test(t)],['Địa điểm, ngày tháng năm viết',/\S+.*ngày\s*\d+\s*tháng\s*\d+\s*năm\s*\d{4}/.test(t)],['Tên văn bản',/bản tường trình/.test(t)],['Dòng "Về việc…"',/về việc\s*:?\s*[^\s….]+/.test(t)],['Kính gửi',/kính gửi\s*:?\s*[^\s….]+/.test(t)],['Giới thiệu người viết',/(em|tôi) (tên )?là|họ (và )?tên/.test(than)],['Thời gian xảy ra sự việc',/\d+\s*(giờ|h)|lúc|buổi|tiết \d|giờ ra chơi|ngày \d/.test(than)],['Nguyên nhân',/nguyên nhân|(^|\s)(vì|do|bởi)\s/.test(than)],['Hậu quả, trách nhiệm',/hậu quả|trách nhiệm|thiệt hại|nhận lỗi|lỗi/.test(than)],['Lời hứa, đề nghị hoặc cam đoan',/cam đoan|hứa|đề nghị|kính mong|xin phép/.test(than)],['Chữ kí, họ tên',vt[4]>=0&&vt[4]>g],['Các phần đúng thứ tự',vt.every((v,i)=>v>=0&&(!i||v>vt[i-1]))],['Bài từ 120 chữ trở lên',b.split(/\s+/).length>=120]]};
+const veSoat=()=>{const b=chuViet(),s=soat(b),d=s.filter((x)=>x[1]).length;$('vieto').innerHTML=`<h3>Đã có ${d}/${s.length} mục</h3><ul class="soat">${s.map((x)=>`<li class="${x[1]?'d':''}">${x[0]}${x[1]?'':' <small>(chưa thấy)</small>'}</li>`).join('')}</ul><p style="font-size:14px;margin-bottom:14px">Máy chỉ soát thể thức qua từ ngữ. Nội dung và lời văn do thầy cô chấm. Bài có ${b?b.split(/\s+/).length:0} chữ.</p><button class="nut chinh" id="vnop">Nộp cho thầy cô</button>`;
+ $('vnop').onclick=(e)=>{const b=chuViet();if(b.split(/\s+/).length<20){bao('Bài còn quá ngắn, em viết thêm nhé.');return}const thieu=s.filter((x)=>!x[1]).map((x)=>x[0]);nop(e.target,{bai:'Viết bài',vb:DE[V.de][0],diem:'',lan:1,giay:Math.round((Date.now()-V.bd)/1000),ct:'Thể thức '+d+'/'+s.length+(thieu.length?'. Chưa thấy: '+thieu.join('; '):''),lam:b})}};
+$('vietchon').onchange=(e)=>{V.de=+e.target.value;V.bd=Date.now();veViet()};$('kieu0').onclick=()=>{V.kieu=0;veViet()};$('kieu1').onclick=()=>{V.kieu=1;veViet()};
+addEventListener('resize',()=>{$('dienbai').querySelectorAll('.dien').forEach(noO);$('vietbai').querySelectorAll('textarea').forEach(gian)});
+
+/* --- Kết quả --- */
+const veKq=()=>{const d=cuaToi(),T={roi:'Đã gửi thầy cô',dang:'Đang gửi…',loi:'Chưa gửi được',chua:'Chỉ lưu trên máy này'};$('kqai').textContent=hs.ten?hs.ten+(hs.lop?', lớp '+hs.lop:'')+'. Các bài em đã nộp trên máy này.':'Em nhập tên và lớp để xem bài đã nộp.';
+ $('kqds').innerHTML=d.map((b)=>`<div class="dong"><div><b>${b.bai}: ${E(b.vb)}</b><small>${E(b.luc)}${gvCham(b)?b.nx?'. Nhận xét: '+E(b.nx):'':'. '+E(b.ct)}</small></div><div class="diem"${gvCham(b)&&b.dgv===undefined?' style="font-size:20px"':''}>${gvCham(b)?b.dgv===undefined?'Chờ chấm':so(b.dgv):so(b.diem)}</div><div class="hang"><span>${b.dgv!==undefined?'Thầy cô đã chấm':T[b.tt]||''}</span>${b.tt=='loi'||b.tt=='chua'&&noi?`<button class="nut" data-gui="${b.ma}">Gửi lại</button>`:''}</div></div>`).join('')||'<div class="o vang"><h3>Chưa có bài nào</h3><p style="margin-bottom:14px">Làm xong một bài tập và bấm "Nộp cho thầy cô", kết quả sẽ hiện ở đây.</p><button class="nut chinh" data-di="xep">Bắt đầu sắp xếp</button></div>'};
+$('kqds').onclick=(e)=>{const b=e.target.closest('[data-gui]');if(b)guiBai(bai.find((x)=>x.ma==b.dataset.gui))};
+
+/* --- Chuyển trang --- */
+const di=(v)=>{['mau','xep','chon','dien','viet','kq'].forEach((k)=>$('v-'+k).hidden=k!=v);document.querySelectorAll('nav button').forEach((b)=>{if(b.dataset.di==v){b.setAttribute('aria-current','page');const n=b.parentNode;n.scrollLeft=b.offsetLeft-n.offsetLeft-n.clientWidth/2+b.offsetWidth/2}else b.removeAttribute('aria-current')});if(v=='kq')veKq();if(v=='viet'){V.bd=Date.now();veViet()}if(v=='mau')veLuoi();scrollTo(0,0)};
+document.addEventListener('click',(e)=>{const b=e.target.closest('[data-di]');if(b)di(b.dataset.di)});
+$('chin').innerHTML=PHAN.map((p)=>'<li>'+p+'</li>').join('');
+hienTen();batXep(0);batChon();batDien(0);di('mau');
+}
+</script></body></html>
